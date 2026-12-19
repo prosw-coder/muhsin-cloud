@@ -185,7 +185,7 @@
 .admin-box{background:#171d17;border:1px solid #30392d;border-radius:9px;padding:19px;min-width:0}
 .admin-box h3{font-size:15px;margin:0 0 15px}
 .admin-form{display:grid;gap:8px}.admin-form label{font-size:11px;color:#b3bcae;margin-top:5px}
-.admin-form input,.admin-form textarea,.admin-form select{width:100%;background:#0e120e;border:1px solid #394236;border-radius:6px;padding:10px;color:#f5f6f1;font:12px inherit;outline:none}
+.admin-form input,.admin-form textarea,.admin-form select{width:100%;background:#0e120e;border:1px solid #394236;border-radius:6px;padding:10px;color:#f5f6f1;font:inherit;font-size:12px;outline:none}
 .admin-form textarea{min-height:76px;resize:vertical}.admin-form .lime-button{margin-top:10px;justify-content:center}
 .admin-list-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.admin-list-head h3{margin:0}
 .admin-content-list{max-height:340px;overflow:auto;margin-top:14px}
