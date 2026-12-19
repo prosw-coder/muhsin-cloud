@@ -33,3 +33,20 @@
 @media(max-width:760px){.certificate-grid{grid-template-columns:1fr 1fr;gap:10px}.certificate-card{min-height:245px;padding:15px 13px 12px}.certificate-copy h3{font-size:13px}.certificate-copy p{font-size:9px}.certificate-brand{font-size:10px}.certificate-privacy{align-items:flex-start}}
 @media(max-width:420px){.certificate-grid{grid-template-columns:1fr}.certificate-card{min-height:225px}.certificate-emblem{margin:17px 0 11px}}
 @media(prefers-reduced-motion:reduce){.certificate-card,.emblem-ring{animation:none!important}.certificate-card:after{display:none}}
+
+/* Interactive illustrated credential icons */
+.certificate-emblem{cursor:pointer;padding:0;outline:none;transition:transform .28s,box-shadow .28s;background:radial-gradient(circle,#c8f36a1c,transparent 70%)}
+.certificate-emblem:hover,.certificate-emblem:focus-visible{transform:scale(1.09);box-shadow:0 0 0 5px #c8f36a12,0 0 32px #c8f36a36}
+.certificate-icon-art{display:grid;place-items:center;width:100%;height:100%;position:relative;z-index:2}
+.certificate-icon-art svg{width:27px;height:27px;stroke-width:1.7;filter:drop-shadow(0 0 7px #c8f36a55)}
+.emblem-pulse{position:absolute;inset:-12px;border:1px solid #c8f36a24;border-radius:50%;animation:icon-pulse 2.8s ease-out infinite}
+.certificate-card:nth-child(2) .certificate-icon-art{color:#d6eee0}.certificate-card:nth-child(3) .certificate-icon-art{color:#e6bfa1}.certificate-card:nth-child(4) .certificate-icon-art,.certificate-card:nth-child(5) .certificate-icon-art{color:#86b9ff}
+.certificate-detail-modal{width:min(420px,100%);position:relative;padding:34px 28px 27px;text-align:center;border:1px solid #526444;border-radius:10px;background:radial-gradient(ellipse at 50% 0%,#2b3b22,#171d16 58%);box-shadow:0 24px 90px #0009}
+.detail-icon{width:82px;height:82px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid #9bbf5b;border-radius:24px;color:var(--lime);background:#c8f36a12;box-shadow:0 0 35px #c8f36a19;transform:rotate(-4deg)}
+.detail-icon.google{color:#9bb6ff;border-color:#7188bd}.detail-icon.openai{color:#d6eee0}.detail-icon.anthropic{color:#e6bfa1;border-color:#9b765f}.detail-icon.meta{color:#86b9ff;border-color:#567fb2}
+.certificate-detail-modal h2{font-size:22px;margin:10px 0}.certificate-detail-modal p{font-size:12px;line-height:2;color:#aab5a2;margin:0 0 18px}
+.detail-privacy{display:flex;justify-content:center;align-items:center;gap:7px;padding:11px;border:1px solid #35422e;border-radius:6px;background:#10150f;color:#aeb9a5;font-size:10px;margin-bottom:18px}
+.detail-privacy svg{color:var(--lime)}
+.certificate-detail-modal>.lime-button{display:inline-flex;align-items:center;justify-content:center;min-width:120px}
+@keyframes icon-pulse{0%{transform:scale(.88);opacity:.65}75%,100%{transform:scale(1.28);opacity:0}}
+@media(prefers-reduced-motion:reduce){.emblem-pulse{animation:none}.certificate-emblem{transition:none}}
