@@ -102,3 +102,42 @@
 .certificate-footer span:last-child{font-size:9px}
 .certificate-detail-modal .certificate-status{margin-top:4px}
 @media(max-width:760px){.certificate-card{min-height:265px}.certificate-emblem{width:82px;height:82px;margin:18px 0 15px}.certificate-copy h3{font-size:12px}.certificate-copy p{font-size:9px}}
+
+
+/* Rebuilt certificate list: actual landscape certificate-sheet presentation */
+.certificates-section .section-title{margin-bottom:24px}
+.certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.certificate-card.certificate-paper{min-height:0;padding:0;border:0;border-radius:3px;background:transparent;overflow:visible;box-shadow:none;animation:certificate-rise .55s both}
+.certificate-card.certificate-paper:before,.certificate-card.certificate-paper:after{display:none}
+.certificate-paper-inner{position:relative;min-height:270px;padding:12px;background:#e9e6d9;color:#22291e;box-shadow:0 12px 32px #0006;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:transform .25s,box-shadow .25s}
+.certificate-paper:hover .certificate-paper-inner{transform:translateY(-4px);box-shadow:0 18px 38px #0008}
+.certificate-paper-inner:before{content:"";position:absolute;inset:8px;border:1px solid #9c895d;pointer-events:none}
+.certificate-paper-inner:after{content:"";position:absolute;inset:14px;border:1px solid #b9aa83;pointer-events:none}
+.certificate-paper-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:15px 20px 10px;border-bottom:1px solid #c6baa0}
+.certificate-paper .certificate-brand{color:#263021;font:700 12px var(--display);letter-spacing:.5px}
+.certificate-paper .certificate-brand>b{width:31px;height:31px;border:1px solid #a18d5c;border-radius:50%;background:#f4f0e4;color:#34432b;font-size:17px}
+.certificate-paper .certificate-brand.google>b{color:#4285f4}.certificate-paper .certificate-brand.openai>b{color:#167b62}.certificate-paper .certificate-brand.anthropic>b{color:#a66b4d}.certificate-paper .certificate-brand.meta>b{color:#2474ce}
+.certificate-paper-ref{font:8px var(--display);letter-spacing:1px;color:#77745f}
+.certificate-paper-ref i{font-style:normal;color:#a18d5c}
+.certificate-paper-content{position:relative;z-index:1;text-align:center;padding:16px 28px 17px}
+.certificate-paper-kicker{font:700 9px var(--display);letter-spacing:2px;color:#8c784a}
+.certificate-paper-content h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:21px;line-height:1.45;color:#222a1e;margin:8px 0 7px;font-weight:700}
+.certificate-paper-content p{font-size:10px;line-height:1.8;color:#5c604f;margin:0 auto;max-width:380px;min-height:36px}
+.certificate-paper-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:13px auto 11px;color:#9b8654}
+.certificate-paper-divider span{height:1px;width:68px;background:linear-gradient(90deg,transparent,#a18c5d)}
+.certificate-paper-divider span:last-child{transform:rotate(180deg)}
+.certificate-paper-bottom{display:flex;align-items:center;justify-content:space-between;text-align:right;gap:12px}
+.certificate-paper-bottom>div{display:grid;gap:3px}
+.certificate-paper-bottom small{font-size:8px;color:#77745f}
+.certificate-paper-bottom b{font:700 11px var(--display);color:#303a27}
+.certificate-paper-bottom button{display:inline-flex;align-items:center;gap:3px;border:1px solid #9e8958;background:#f4f0e4;color:#554b31;border-radius:2px;padding:7px 10px;font-size:9px;transition:.2s}
+.certificate-paper-bottom button:hover{background:#d8d0b8;border-color:#75633e}
+.certificate-paper-seal{position:absolute;left:23px;bottom:21px;width:38px;height:38px;border:2px solid #9d8855;border-radius:50%;display:grid;place-items:center;color:#8a7548;background:#e9e2ce;box-shadow:inset 0 0 0 3px #e9e6d9,inset 0 0 0 4px #b9a879}
+.certificate-paper.google .certificate-paper-inner{background:linear-gradient(135deg,#f2efe4,#e3dfd0)}
+.certificate-paper.openai .certificate-paper-inner{background:linear-gradient(135deg,#edf1e9,#dce5d9)}
+.certificate-paper.anthropic .certificate-paper-inner{background:linear-gradient(135deg,#f3e9df,#e9d9c9)}
+.certificate-paper.meta .certificate-paper-inner{background:linear-gradient(135deg,#e8edf3,#d8e1ed)}
+.certificate-privacy{margin-top:20px}
+@media(max-width:900px){.certificate-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.certificate-grid{grid-template-columns:1fr;gap:15px}.certificate-paper-inner{min-height:245px;padding:9px}.certificate-paper-head{padding:14px 16px 9px}.certificate-paper-content{padding:15px 20px 16px}.certificate-paper-content h3{font-size:18px}.certificate-paper-content p{font-size:9px}.certificate-paper-seal{width:32px;height:32px;left:18px;bottom:17px}.certificate-paper-bottom button{padding:6px 8px;font-size:8px}}
+@media(max-width:380px){.certificate-paper-ref{font-size:7px;letter-spacing:.4px}.certificate-paper-content{padding-inline:14px}.certificate-paper-content h3{font-size:16px}.certificate-paper-seal{display:none}}
