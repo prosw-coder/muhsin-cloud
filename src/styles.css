@@ -141,3 +141,32 @@
 @media(max-width:900px){.certificate-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.certificate-grid{grid-template-columns:1fr;gap:15px}.certificate-paper-inner{min-height:245px;padding:9px}.certificate-paper-head{padding:14px 16px 9px}.certificate-paper-content{padding:15px 20px 16px}.certificate-paper-content h3{font-size:18px}.certificate-paper-content p{font-size:9px}.certificate-paper-seal{width:32px;height:32px;left:18px;bottom:17px}.certificate-paper-bottom button{padding:6px 8px;font-size:8px}}
 @media(max-width:380px){.certificate-paper-ref{font-size:7px;letter-spacing:.4px}.certificate-paper-content{padding-inline:14px}.certificate-paper-content h3{font-size:16px}.certificate-paper-seal{display:none}}
+
+/* Horizontal auto-moving certificate gallery */
+.certificate-marquee{width:100%;overflow:hidden;padding:8px 2px 18px;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.certificate-track{display:flex;align-items:stretch;gap:18px;width:max-content;animation:certificate-marquee 38s linear infinite}
+.certificate-marquee:hover .certificate-track,.certificate-marquee:focus-within .certificate-track{animation-play-state:paused}
+.certificate-track .certificate-card{flex:0 0 clamp(330px,42vw,510px);width:clamp(330px,42vw,510px)}
+.certificate-paper .certificate-brand{gap:9px}
+.certificate-paper .certificate-brand img{width:29px;height:29px;object-fit:contain;padding:3px;border:1px solid #b9aa83;border-radius:50%;background:#f8f6ee}
+@keyframes certificate-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.certificate-expanded{width:min(760px,96vw);max-height:92vh;overflow:auto;position:relative;padding:25px;background:#171d16;border:1px solid #566a43;border-radius:8px;box-shadow:0 28px 100px #000b;text-align:center}
+.expanded-paper{padding:13px;background:#e9e6d9;color:#252b20;box-shadow:0 15px 45px #0005}
+.expanded-frame{position:relative;min-height:350px;padding:27px 36px 32px;border:2px solid #9b8758;outline:1px solid #b9aa83;outline-offset:-9px;background:linear-gradient(135deg,#f3f0e5,#e2dece)}
+.expanded-frame:before{content:"";position:absolute;inset:14px;border:1px solid #c2b48f;pointer-events:none}
+.expanded-brand{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;font:700 15px var(--display);color:#293322}
+.expanded-brand img{width:42px;height:42px;object-fit:contain;padding:5px;border:1px solid #ad9a6a;border-radius:50%;background:#faf8f0}
+.expanded-kicker{display:block;margin-top:28px;color:#8b7749;font:700 10px var(--display);letter-spacing:2px}
+.expanded-frame h2{font-size:clamp(23px,4vw,34px);color:#242c20;margin:12px 0}
+.expanded-rule{display:flex;align-items:center;justify-content:center;gap:15px;color:#998451;margin:15px auto}
+.expanded-rule:before,.expanded-rule:after{content:"";height:1px;width:100px;background:#b6a477}
+.expanded-frame p{max-width:550px;margin:0 auto;color:#555d4b;font-size:14px;line-height:2.1}
+.expanded-meta{display:grid;gap:5px;margin:25px auto 0;color:#77745f;font-size:11px}
+.expanded-meta b{font:700 15px var(--display);color:#303a27}
+.expanded-seal{position:absolute;left:28px;bottom:23px;width:54px;height:54px;display:grid;place-items:center;border:2px solid #9d8855;border-radius:50%;color:#8a7548;background:#e9e2ce;box-shadow:inset 0 0 0 4px #e9e6d9,inset 0 0 0 5px #b9a879}
+.certificate-expanded.google .expanded-paper{background:#e3dfd0}.certificate-expanded.openai .expanded-paper{background:#dce5d9}.certificate-expanded.anthropic .expanded-paper{background:#e9d9c9}.certificate-expanded.meta .expanded-paper{background:#d8e1ed}
+.expanded-privacy{display:flex;justify-content:center;align-items:center;gap:8px;margin:16px 0;color:#aeb9a5;font-size:11px}
+.expanded-privacy svg{color:var(--lime)}
+.certificate-expanded>.lime-button{min-width:120px;justify-content:center}
+@media(max-width:760px){.certificate-track{gap:12px;animation-duration:30s}.certificate-track .certificate-card{flex-basis:min(82vw,390px);width:min(82vw,390px)}.certificate-expanded{padding:14px}.expanded-frame{min-height:330px;padding:23px 20px 30px}.expanded-frame p{font-size:12px}.expanded-seal{width:42px;height:42px;left:20px;bottom:19px}}
+@media(prefers-reduced-motion:reduce){.certificate-track{animation:none!important}.certificate-marquee{overflow-x:auto;mask-image:none}}
