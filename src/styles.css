@@ -78,3 +78,27 @@
 @media(max-width:1100px){.certificate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.certificate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.certificate-card{min-height:255px;padding:14px 11px 12px}.certificate-emblem{width:76px;height:76px;margin:20px 0 12px}.certificate-icon-art svg{width:33px;height:33px}.certificate-copy h3{font-size:11px}.certificate-copy p{font-size:8px;min-height:48px}.certificate-footer{font-size:7px}}
 @media(max-width:420px){.certificate-grid{grid-template-columns:1fr 1fr}.certificate-card{min-height:250px}.certificate-emblem{width:70px;height:70px}.certificate-footer{flex-wrap:wrap;justify-content:center}}
+
+
+/* Traditional certificate-style award badges */
+.certificates-section .section-title h2{letter-spacing:0}
+.certificate-card{min-height:285px;padding:18px 15px 14px;border-radius:9px;background:linear-gradient(155deg,#20271e,#151a14 62%,#111510);border:1px solid #46513c;text-align:center;align-items:center}
+.certificate-card:before{right:50%;transform:translateX(50%);top:-105px;width:220px;height:220px;border-color:#c8f36a22}
+.certificate-card:hover:before{transform:translateX(50%) scale(1.1)}
+.certificate-topline{width:100%;justify-content:space-between}
+.certificate-emblem{width:96px;height:96px;margin:20px 0 16px;border-radius:50%;border:2px solid #a8c66b;background:radial-gradient(circle at 35% 30%,#e4ffb533,#c8f36a12 58%,#11170e);box-shadow:inset 0 0 0 5px #c8f36a12,inset 0 0 0 8px #c8f36a22,0 8px 25px #0007;transform:none}
+.certificate-emblem:after{content:"";position:absolute;z-index:0;bottom:-20px;left:18px;width:18px;height:32px;background:linear-gradient(#829e4e,#526b31);clip-path:polygon(0 0,100% 0,82% 100%,50% 78%,18% 100%)}
+.certificate-emblem:before{content:"";position:absolute;z-index:0;bottom:-20px;right:18px;width:18px;height:32px;background:linear-gradient(#a6c96a,#607b39);clip-path:polygon(0 0,100% 0,82% 100%,50% 78%,18% 100%)}
+.certificate-emblem:hover,.certificate-emblem:focus-visible{transform:translateY(-3px) scale(1.04)}
+.certificate-icon-art svg{width:38px;height:38px;stroke-width:1.55}
+.emblem-ring{inset:5px;border:1px dashed #d8f6a077;border-radius:50%;transform:none}
+.emblem-pulse{inset:-10px;border-radius:50%}
+.certificate-copy{margin-top:0}
+.certificate-copy h3{font-size:13px;min-height:34px}
+.certificate-copy p{font-size:10px;min-height:24px}
+.certificate-copy p:before{content:"";display:block}
+.certificate-footer{justify-content:center}
+.certificate-footer span:first-child{display:none}
+.certificate-footer span:last-child{font-size:9px}
+.certificate-detail-modal .certificate-status{margin-top:4px}
+@media(max-width:760px){.certificate-card{min-height:265px}.certificate-emblem{width:82px;height:82px;margin:18px 0 15px}.certificate-copy h3{font-size:12px}.certificate-copy p{font-size:9px}}
