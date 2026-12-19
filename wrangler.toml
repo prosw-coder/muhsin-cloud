@@ -5,5 +5,5 @@ pages_build_output_dir = "./dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "muhsin-cloud-content"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "3f536a8a-7b1e-49e7-b64f-14b86c266728"
 migrations_dir = "migrations"
