@@ -30,3 +30,10 @@ npm run build
 ## Hosting
 
 Cloudflare Pages build command: `npm run build`; output directory: `dist`.
+
+
+## Cloudflare Pages
+
+Production branch: `main`  
+Build command: `npm run build`  
+Output directory: `dist`
