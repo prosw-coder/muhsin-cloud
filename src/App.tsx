@@ -8,14 +8,14 @@ import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 
-type Category = 'all' | 'vegetables' | 'fruits'
+type Category = 'all' | 'vegetables' | 'fruits' | 'poultry' | 'meat' | 'dairy' | 'grains'
 type Product = {
   id: string
   name: string
   en: string
   category: Exclude<Category, 'all'>
-  low: number
-  high: number
+  low: number | null
+  high: number | null
   unit: string
   marketDate: string
   market: string
@@ -33,6 +33,31 @@ const products: Product[] = [
   { id: 'cauliflower', name: 'زهرة', en: 'Cauliflower', category: 'vegetables', low: .20, high: .35, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'lemon', name: 'ليمون', en: 'Lemons', category: 'fruits', low: .60, high: .80, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'olive', name: 'زيتون', en: 'Olives', category: 'fruits', low: .60, high: 1.20, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
+  ,{ id: 'zucchini', name: 'كوسا', en: 'Zucchini', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'carrot', name: 'جزر', en: 'Carrots', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'cabbage', name: 'ملفوف', en: 'Cabbage', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'lettuce', name: 'خس', en: 'Lettuce', category: 'vegetables', low: null, high: null, unit: 'حبة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'pepper', name: 'فلفل حلو', en: 'Sweet peppers', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'hotpepper', name: 'فلفل حار', en: 'Hot peppers', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'garlic', name: 'ثوم', en: 'Garlic', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'parsley', name: 'بقدونس', en: 'Parsley', category: 'vegetables', low: null, high: null, unit: 'ربطة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'mint', name: 'نعنع', en: 'Mint', category: 'vegetables', low: null, high: null, unit: 'ربطة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'beans', name: 'فاصولياء خضراء', en: 'Green beans', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'peas', name: 'بازيلاء', en: 'Peas', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'apple', name: 'تفاح', en: 'Apples', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'banana', name: 'موز', en: 'Bananas', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'orange', name: 'برتقال', en: 'Oranges', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'mandarin', name: 'كلمنتينا', en: 'Mandarins', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'grapes', name: 'عنب', en: 'Grapes', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'watermelon', name: 'بطيخ', en: 'Watermelon', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'chicken', name: 'دجاج طازج', en: 'Fresh chicken', category: 'poultry', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لا تتوفر حالياً نشرة سعر موثوقة للدجاج', sourceUrl: '' }
+  ,{ id: 'chicken-frozen', name: 'دجاج مجمّد', en: 'Frozen chicken', category: 'poultry', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لا تتوفر حالياً نشرة سعر موثوقة للدجاج', sourceUrl: '' }
+  ,{ id: 'beef', name: 'لحم عجل', en: 'Beef', category: 'meat', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'lamb', name: 'لحم خروف', en: 'Lamb', category: 'meat', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'eggs', name: 'بيض', en: 'Eggs', category: 'dairy', low: null, high: null, unit: 'طبق', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'milk', name: 'حليب', en: 'Milk', category: 'dairy', low: null, high: null, unit: 'لتر', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'rice', name: 'أرز', en: 'Rice', category: 'grains', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  ,{ id: 'lentils', name: 'عدس', en: 'Lentils', category: 'grains', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
 ]
 
 const fmt = (v: number) => v.toFixed(2) + ' د.أ'
@@ -40,6 +65,10 @@ const categories: { id: Category; ar: string; en: string }[] = [
   { id: 'all', ar: 'كل المنتجات', en: 'All products' },
   { id: 'vegetables', ar: 'الخضروات', en: 'Vegetables' },
   { id: 'fruits', ar: 'الفواكه', en: 'Fruits' },
+  { id: 'poultry', ar: 'الدجاج', en: 'Chicken' },
+  { id: 'meat', ar: 'اللحوم', en: 'Meat' },
+  { id: 'dairy', ar: 'الألبان والبيض', en: 'Dairy & eggs' },
+  { id: 'grains', ar: 'الحبوب والبقوليات', en: 'Grains & legumes' },
 ]
 
 function App() {
@@ -49,7 +78,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Product | null>(null)
   const [mobileMenu, setMobileMenu] = useState(false)
-  const rail = useRef<HTMLDivElement>(null)
+  
   const visible = useMemo(() => products.filter(p => {
     const categoryMatch = category === 'all' || p.category === category
     const q = search.trim().toLowerCase()
@@ -60,9 +89,9 @@ function App() {
     title1: 'Know the market.', title2: 'Choose with confidence.',
     subtitle: 'Verified wholesale market observations for essential produce in Jordan.',
     browse: 'Explore prices', market: 'Jordan food market', location: 'Amman, Jordan',
-    products: 'Source-referenced products', tracked: 'products in this bulletin', source: 'Source status',
+    products: 'Products listed', tracked: 'market products', source: 'Source status',
     status: 'Source-referenced snapshot', updated: 'Latest observation', daily: 'Daily market board',
-    description: 'Swipe through products or use the arrows. Select a product to inspect its price range and source.',
+    description: 'Browse the market list and select any product to inspect its price range and chart.',
     wholesale: 'Wholesale', retail: 'Retail', search: 'Search for a product...',
     low: 'Lowest', high: 'Highest', change: 'Daily change', noChange: 'No verified comparison',
     date: 'Observation date', detail: 'Price details', range: 'Today’s wholesale price range',
@@ -77,9 +106,9 @@ function App() {
     title1: 'اعرف السوق.', title2: 'واختر بثقة.',
     subtitle: 'رصد أسعار الجملة للخضروات والفواكه في السوق الأردني مع توضيح المصدر والتاريخ.',
     browse: 'تصفح الأسعار', market: 'سوق الغذاء الأردني', location: 'عمّان، الأردن',
-    products: 'منتجات لها مصدر منشور', tracked: 'منتجات في النشرة الحالية', source: 'حالة المصدر',
+    products: 'الأصناف المدرجة', tracked: 'صنف في قائمة السوق', source: 'حالة المصدر',
     status: 'بيانات بمصدر وتاريخ', updated: 'آخر رصد', daily: 'لوحة أسعار السوق',
-    description: 'اسحب البطاقات للتنقل أو استخدم الأسهم. اضغط على المنتج لمشاهدة نطاق السعر والمصدر.',
+    description: 'تصفح قائمة المنتجات بأسلوب الجدول السابق، وافتح أي صنف لمشاهدة السعر والرسم البياني.',
     wholesale: 'الجملة', retail: 'التجزئة', search: 'ابحث عن منتج...',
     low: 'أدنى سعر', high: 'أعلى سعر', change: 'التغير اليومي', noChange: 'لا توجد مقارنة موثقة',
     date: 'تاريخ الرصد', detail: 'تفاصيل السعر', range: 'نطاق سعر الجملة لهذا اليوم',
@@ -124,20 +153,14 @@ function App() {
           <div className="price-toolbar">
             <div className="segmented"><button className={priceType === 'wholesale' ? 'selected' : ''} onClick={() => setPriceType('wholesale')}>{t.wholesale}</button><button className={priceType === 'retail' ? 'selected' : ''} onClick={() => setPriceType('retail')}>{t.retail}</button></div>
             <div className="search-box"><Search size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder={t.search}/>{search && <button onClick={() => setSearch('')} aria-label="Clear"><X size={15}/></button>}</div>
-            <div className="rail-controls"><button onClick={() => moveRail('right')} aria-label="Scroll right"><ArrowRight size={17}/></button><button onClick={() => moveRail('left')} aria-label="Scroll left"><ArrowLeft size={17}/></button></div>
+            
           </div>
           <div className="category-tabs" id="categories">{categories.map(c => <button key={c.id} className={category === c.id ? 'category-tab active' : 'category-tab'} onClick={() => setCategory(c.id)}>{english ? c.en : c.ar}</button>)}</div>
           {priceType === 'retail' ? <div className="data-unavailable"><ShoppingBasket size={22}/><strong>{t.retailUnavailable}</strong><span>{t.disclaimer}</span></div> : <>
-            <div className="product-rail" ref={rail}>
-              {visible.map(p => <button key={p.id} className="product-card" onClick={() => setSelected(p)}>
-                <div className="product-card-head"><span className={'product-icon product-' + p.category}>{p.category === 'vegetables' ? <Leaf size={18}/> : <Wheat size={18}/>}</span><ChevronLeft size={17} className="card-open"/></div>
-                <b>{english ? p.en : p.name}</b><small>{english ? 'Amman central market' : 'سوق عمّان المركزي'}</small>
-                <div className="card-prices"><div><span>{t.low}</span><strong>{fmt(p.low)}</strong></div><div><span>{t.high}</span><strong>{fmt(p.high)}</strong></div></div>
-                <div className="card-foot"><span className="no-change"><span>—</span>{t.noChange}</span><span className="card-unit">/{p.unit}</span></div>
-              </button>)}
-              {visible.length === 0 && <div className="empty-state">{english ? 'No matching products.' : 'لا توجد منتجات مطابقة.'}</div>}
-            </div>
-            <div className="rail-hint"><span>{t.drag}</span><span>{visible.length} / {products.length}</span></div>
+            <div className="product-table-wrap"><table className="product-table"><thead><tr><th>{english ? "PRODUCT" : "المنتج"}</th><th>{english ? "CATEGORY" : "التصنيف"}</th><th>{english ? "LOWEST PRICE" : "أدنى سعر"}</th><th>{english ? "HIGHEST PRICE" : "أعلى سعر"}</th><th>{english ? "MOVEMENT" : "الحركة"}</th><th></th></tr></thead><tbody>
+              {visible.map(p => <tr key={p.id} onClick={() => setSelected(p)}><td><div className="product-name"><span className={'product-icon product-' + p.category}><ShoppingBasket size={17}/></span><div><b>{english ? p.en : p.name}</b><small>{p.marketDate === '—' ? (english ? 'Price awaiting verified source' : 'بانتظار سعر من مصدر موثوق') : p.market}</small></div></div></td><td>{categories.find(x => x.id === p.category)?.[english ? 'en' : 'ar']}</td><td className="price-cell">{p.low === null ? '—' : fmt(p.low)}</td><td className="price-cell">{p.high === null ? '—' : fmt(p.high)}</td><td><span className="change stable">{p.low === null ? (english ? 'Not available' : 'غير متاح') : (english ? 'No comparison' : 'لا توجد مقارنة')}</span></td><td><span className="row-arrow">↗</span></td></tr>)}
+              {visible.length === 0 && <tr><td colSpan={6} className="empty-state">{english ? 'No matching products.' : 'لا توجد منتجات مطابقة.'}</td></tr>}
+            </tbody></table></div><div className="table-foot"><span>{visible.length} / {products.length} {english ? 'products' : 'صنف'}</span><span>{english ? 'Select a row for details and chart' : 'اضغط على أي صنف لعرض التفاصيل والرسم البياني'}</span></div>
           </>}
           <div className="source-note"><Activity size={15}/><span>{t.dataNote}</span></div>
         </section>
@@ -154,10 +177,12 @@ function App() {
         <div className="detail-head"><div><span className="section-kicker">PRICE JO / {t.detail}</span><h2>{english ? selected.en : selected.name}</h2></div><button className="detail-close" onClick={() => setSelected(null)} aria-label={t.close}><X size={20}/></button></div>
         <div className="detail-meta"><span><CalendarDays size={15}/>{t.date}: {selected.marketDate}</span><span><ShoppingBasket size={15}/>{selected.market}</span></div>
         {priceType === 'retail' ? <div className="data-unavailable">{t.retailUnavailable}</div> : <>
-          <h3 className="detail-chart-title">{t.range}</h3>
-          <div className="range-summary"><div><small>{t.low}</small><strong>{fmt(selected.low)}</strong></div><div><small>{t.high}</small><strong>{fmt(selected.high)}</strong></div></div>
-          <div className="range-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={[{label: english ? 'Wholesale range' : 'نطاق سعر الجملة', start: selected.low, span: selected.high - selected.low}]} layout="vertical" margin={{top:10,right:12,left:12,bottom:10}}><CartesianGrid stroke="#2b3032" strokeDasharray="3 5" vertical={false}/><XAxis type="number" domain={[0, Math.max(.5, selected.high * 1.2)]} tick={{fill:'#929b98',fontSize:10}} tickFormatter={v => Number(v).toFixed(2)}/><YAxis type="category" dataKey="label" hide/><Tooltip cursor={{fill:'#ffffff08'}} contentStyle={{background:'#202427',border:'1px solid #3a4043',borderRadius:9,color:'#fff'}} formatter={(value, name) => [fmt(Number(value)), name === 'start' ? t.low : t.high]}/><Bar dataKey="start" stackId="price" fill="#3a4430" radius={[5,0,0,5]}/><Bar dataKey="span" stackId="price" fill="#c5f500" radius={[0,5,5,0]}/></BarChart></ResponsiveContainer></div>
-          <div className="historical-note"><div><Activity size={17}/><b>{t.history}</b></div><p>{t.noHistory}</p><small>{t.historyNote}</small></div>
+          {selected.low !== null && selected.high !== null ? <>
+            <h3 className="detail-chart-title">{t.range}</h3>
+            <div className="range-summary"><div><small>{t.low}</small><strong>{fmt(selected.low)}</strong></div><div><small>{t.high}</small><strong>{fmt(selected.high)}</strong></div></div>
+            <div className="range-chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={[{label: english ? 'Wholesale range' : 'نطاق سعر الجملة', start: selected.low, span: selected.high - selected.low}]} layout="vertical" margin={{top:10,right:12,left:12,bottom:10}}><CartesianGrid stroke="#2b3032" strokeDasharray="3 5" vertical={false}/><XAxis type="number" domain={[0, Math.max(.5, selected.high * 1.2)]} tick={{fill:'#929b98',fontSize:10}} tickFormatter={v => Number(v).toFixed(2)}/><YAxis type="category" dataKey="label" hide/><Tooltip cursor={{fill:'#ffffff08'}} contentStyle={{background:'#202427',border:'1px solid #3a4043',borderRadius:9,color:'#fff'}} formatter={(value, name) => [fmt(Number(value)), name === 'start' ? t.low : t.high]}/><Bar dataKey="start" stackId="price" fill="#3a4430" radius={[5,0,0,5]}/><Bar dataKey="span" stackId="price" fill="#c5f500" radius={[0,5,5,0]}/></BarChart></ResponsiveContainer></div>
+            <div className="historical-note"><div><Activity size={17}/><b>{t.history}</b></div><p>{t.noHistory}</p><small>{t.historyNote}</small></div>
+          </> : <div className="data-unavailable"><Activity size={22}/><strong>{english ? 'Price data is not available yet' : 'لا يوجد سعر موثق لهذا الصنف حالياً'}</strong><span>{english ? 'The product is listed, but we will show prices and a trend chart only after a trusted dated source is available.' : 'أضفنا الصنف إلى القائمة، وسيظهر السعر والرسم البياني بعد توفر مصدر موثوق ومؤرخ. لن نضع أرقاماً تقديرية.'}</span></div>}
         </>}
         <div className="source-details"><b>{t.sourceName}</b><p>{selected.source}</p><p>{t.marketName}: {selected.market}</p><a href={selected.sourceUrl} target="_blank" rel="noreferrer">{english ? 'Open original report' : 'فتح التقرير الأصلي'} <ArrowUp size={13}/></a></div>
         <button className="detail-done" onClick={() => setSelected(null)}>{t.close}</button>
