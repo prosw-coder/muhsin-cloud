@@ -33,31 +33,31 @@ const products: Product[] = [
   { id: 'cauliflower', name: 'زهرة', en: 'Cauliflower', category: 'vegetables', low: .20, high: .35, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'lemon', name: 'ليمون', en: 'Lemons', category: 'fruits', low: .60, high: .80, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'olive', name: 'زيتون', en: 'Olives', category: 'fruits', low: .60, high: 1.20, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
-  ,{ id: 'zucchini', name: 'كوسا', en: 'Zucchini', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'carrot', name: 'جزر', en: 'Carrots', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'cabbage', name: 'ملفوف', en: 'Cabbage', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'lettuce', name: 'خس', en: 'Lettuce', category: 'vegetables', low: null, high: null, unit: 'حبة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'pepper', name: 'فلفل حلو', en: 'Sweet peppers', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'hotpepper', name: 'فلفل حار', en: 'Hot peppers', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'garlic', name: 'ثوم', en: 'Garlic', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'parsley', name: 'بقدونس', en: 'Parsley', category: 'vegetables', low: null, high: null, unit: 'ربطة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'mint', name: 'نعنع', en: 'Mint', category: 'vegetables', low: null, high: null, unit: 'ربطة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'beans', name: 'فاصولياء خضراء', en: 'Green beans', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'peas', name: 'بازيلاء', en: 'Peas', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'apple', name: 'تفاح', en: 'Apples', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'banana', name: 'موز', en: 'Bananas', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'orange', name: 'برتقال', en: 'Oranges', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'mandarin', name: 'كلمنتينا', en: 'Mandarins', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'grapes', name: 'عنب', en: 'Grapes', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'watermelon', name: 'بطيخ', en: 'Watermelon', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'chicken', name: 'دجاج طازج', en: 'Fresh chicken', category: 'poultry', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لا تتوفر حالياً نشرة سعر موثوقة للدجاج', sourceUrl: '' }
-  ,{ id: 'chicken-frozen', name: 'دجاج مجمّد', en: 'Frozen chicken', category: 'poultry', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لا تتوفر حالياً نشرة سعر موثوقة للدجاج', sourceUrl: '' }
-  ,{ id: 'beef', name: 'لحم عجل', en: 'Beef', category: 'meat', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'lamb', name: 'لحم خروف', en: 'Lamb', category: 'meat', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'eggs', name: 'بيض', en: 'Eggs', category: 'dairy', low: null, high: null, unit: 'طبق', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'milk', name: 'حليب', en: 'Milk', category: 'dairy', low: null, high: null, unit: 'لتر', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'rice', name: 'أرز', en: 'Rice', category: 'grains', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
-  ,{ id: 'lentils', name: 'عدس', en: 'Lentils', category: 'grains', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
+  { id: 'zucchini', name: 'كوسا', en: 'Zucchini', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'carrot', name: 'جزر', en: 'Carrots', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'cabbage', name: 'ملفوف', en: 'Cabbage', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'lettuce', name: 'خس', en: 'Lettuce', category: 'vegetables', low: null, high: null, unit: 'حبة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'pepper', name: 'فلفل حلو', en: 'Sweet peppers', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'hotpepper', name: 'فلفل حار', en: 'Hot peppers', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'garlic', name: 'ثوم', en: 'Garlic', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'parsley', name: 'بقدونس', en: 'Parsley', category: 'vegetables', low: null, high: null, unit: 'ربطة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'mint', name: 'نعنع', en: 'Mint', category: 'vegetables', low: null, high: null, unit: 'ربطة', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'beans', name: 'فاصولياء خضراء', en: 'Green beans', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'peas', name: 'بازيلاء', en: 'Peas', category: 'vegetables', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'apple', name: 'تفاح', en: 'Apples', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'banana', name: 'موز', en: 'Bananas', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'orange', name: 'برتقال', en: 'Oranges', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'mandarin', name: 'كلمنتينا', en: 'Mandarins', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'grapes', name: 'عنب', en: 'Grapes', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'watermelon', name: 'بطيخ', en: 'Watermelon', category: 'fruits', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'chicken', name: 'دجاج طازج', en: 'Fresh chicken', category: 'poultry', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لا تتوفر حالياً نشرة سعر موثوقة للدجاج', sourceUrl: '' },
+  { id: 'chicken-frozen', name: 'دجاج مجمّد', en: 'Frozen chicken', category: 'poultry', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لا تتوفر حالياً نشرة سعر موثوقة للدجاج', sourceUrl: '' },
+  { id: 'beef', name: 'لحم عجل', en: 'Beef', category: 'meat', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'lamb', name: 'لحم خروف', en: 'Lamb', category: 'meat', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'eggs', name: 'بيض', en: 'Eggs', category: 'dairy', low: null, high: null, unit: 'طبق', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'milk', name: 'حليب', en: 'Milk', category: 'dairy', low: null, high: null, unit: 'لتر', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'rice', name: 'أرز', en: 'Rice', category: 'grains', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' },
+  { id: 'lentils', name: 'عدس', en: 'Lentils', category: 'grains', low: null, high: null, unit: 'كغم', marketDate: '—', market: 'بانتظار نشرة موثوقة', source: 'لم يتم رصد سعر موثق بعد', sourceUrl: '' }
 ]
 
 const fmt = (v: number) => v.toFixed(2) + ' د.أ'
@@ -118,10 +118,6 @@ function App() {
     retailUnavailable: 'لا تتوفر في هذا المصدر حالياً أسعار تجزئة موثقة.',
     dataNote: 'هذه أسعار جملة منشورة منسوبة إلى نشرة سوق عمّان المركزي، وليست أسعار المحلات. ظهرت تقارير أخرى في اليوم نفسه بأرقام مختلفة؛ لذلك لا نعتمدها لحساب نسبة تغير حتى تتم مطابقتها مع النشرة الأصلية.',
     close: 'إغلاق', drag: 'اسحب للتصفح', disclaimer: 'ستظهر أسعار التجزئة بعد ربط مصدر يمكن التحقق منه.'
-  }
-
-  const moveRail = (direction: 'left' | 'right') => {
-    rail.current?.scrollBy({ left: direction === 'left' ? -300 : 300, behavior: 'smooth' })
   }
 
   return (
