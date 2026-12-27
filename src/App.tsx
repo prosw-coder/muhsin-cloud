@@ -25,7 +25,7 @@ type Product = {
 }
 
 const products: Product[] = [
-  { id: 'eggplant', name: 'باذنجان أسود عجمي', en: 'Black eggplant', category: 'vegetables', low: .20, high: .30, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
+  { id: 'eggplant', name: 'باذنجان أسود عجمي', en: 'Black eggplant', category: 'vegetables', low: .20, high: .30, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي (يحتاج مطابقة مع النشرة الأصلية)', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'onion', name: 'بصل ناشف', en: 'Dry onions', category: 'vegetables', low: .30, high: .45, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'potato', name: 'بطاطا', en: 'Potatoes', category: 'vegetables', low: .40, high: .55, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
   { id: 'tomato', name: 'بندورة', en: 'Tomatoes', category: 'vegetables', low: .07, high: .15, unit: 'كغم', marketDate: '26-12-2026', market: 'سوق عمّان المركزي – جملة', source: 'الوكيل الإخباري، نقلاً عن نشرة السوق المركزي', sourceUrl: 'https://alwakeelnews.com/Section_1/اخبار-محلية/أسعار-الخضار-في-السوق-المركزي-السبت_592261' },
@@ -60,8 +60,8 @@ function App() {
     title1: 'Know the market.', title2: 'Choose with confidence.',
     subtitle: 'Verified wholesale market observations for essential produce in Jordan.',
     browse: 'Explore prices', market: 'Jordan food market', location: 'Amman, Jordan',
-    products: 'Verified products', tracked: 'products in this bulletin', source: 'Source status',
-    status: 'Source-dated snapshot', updated: 'Latest observation', daily: 'Daily market board',
+    products: 'Source-referenced products', tracked: 'products in this bulletin', source: 'Source status',
+    status: 'Source-referenced snapshot', updated: 'Latest observation', daily: 'Daily market board',
     description: 'Swipe through products or use the arrows. Select a product to inspect its price range and source.',
     wholesale: 'Wholesale', retail: 'Retail', search: 'Search for a product...',
     low: 'Lowest', high: 'Highest', change: 'Daily change', noChange: 'No verified comparison',
@@ -77,8 +77,8 @@ function App() {
     title1: 'اعرف السوق.', title2: 'واختر بثقة.',
     subtitle: 'رصد أسعار الجملة للخضروات والفواكه في السوق الأردني مع توضيح المصدر والتاريخ.',
     browse: 'تصفح الأسعار', market: 'سوق الغذاء الأردني', location: 'عمّان، الأردن',
-    products: 'منتجات موثقة', tracked: 'منتجات في النشرة الحالية', source: 'حالة المصدر',
-    status: 'بيانات مؤرخة المصدر', updated: 'آخر رصد', daily: 'لوحة أسعار السوق',
+    products: 'منتجات لها مصدر منشور', tracked: 'منتجات في النشرة الحالية', source: 'حالة المصدر',
+    status: 'بيانات بمصدر وتاريخ', updated: 'آخر رصد', daily: 'لوحة أسعار السوق',
     description: 'اسحب البطاقات للتنقل أو استخدم الأسهم. اضغط على المنتج لمشاهدة نطاق السعر والمصدر.',
     wholesale: 'الجملة', retail: 'التجزئة', search: 'ابحث عن منتج...',
     low: 'أدنى سعر', high: 'أعلى سعر', change: 'التغير اليومي', noChange: 'لا توجد مقارنة موثقة',
@@ -87,7 +87,7 @@ function App() {
     historyNote: 'احتساب الاتجاه يحتاج أسعاراً موثقة لأيام متعددة. لن نرسم خطاً أو نسبة من بيانات غير متوفرة.',
     sourceName: 'المصدر والتحقق', marketName: 'السوق', unit: 'الوحدة', last: 'آخر رصد',
     retailUnavailable: 'لا تتوفر في هذا المصدر حالياً أسعار تجزئة موثقة.',
-    dataNote: 'هذه أسعار جملة مرصودة في سوق عمّان المركزي، وليست أسعار المحلات للمستهلك.',
+    dataNote: 'هذه أسعار جملة منشورة منسوبة إلى نشرة سوق عمّان المركزي، وليست أسعار المحلات. ظهرت تقارير أخرى في اليوم نفسه بأرقام مختلفة؛ لذلك لا نعتمدها لحساب نسبة تغير حتى تتم مطابقتها مع النشرة الأصلية.',
     close: 'إغلاق', drag: 'اسحب للتصفح', disclaimer: 'ستظهر أسعار التجزئة بعد ربط مصدر يمكن التحقق منه.'
   }
 
@@ -114,7 +114,7 @@ function App() {
 
         <section className="stats-grid">
           <article className="stat-card"><div className="stat-top"><span>{t.products}</span><span className="stat-icon"><ShoppingBasket size={18}/></span></div><strong>{products.length}</strong><small>{t.tracked}</small></article>
-          <article className="stat-card"><div className="stat-top"><span>{t.source}</span><span className="stat-icon"><Activity size={18}/></span></div><strong className="stat-green">{english ? 'Referenced' : 'موثّق المصدر'}</strong><small>{english ? 'Central market bulletin' : 'نشرة السوق المركزي'}</small></article>
+          <article className="stat-card"><div className="stat-top"><span>{t.source}</span><span className="stat-icon"><Activity size={18}/></span></div><strong className="stat-green">{english ? 'Referenced' : 'له مصدر منشور'}</strong><small>{english ? 'Central market bulletin' : 'نشرة السوق المركزي'}</small></article>
           <article className="stat-card"><div className="stat-top"><span>{t.updated}</span><span className="stat-icon"><Clock3 size={18}/></span></div><strong>26/12/2026</strong><small>{english ? 'Amman central market' : 'سوق عمّان المركزي'}</small></article>
           <article className="stat-card stat-card-dark"><div className="stat-top"><span>{t.retail}</span><span className="live-indicator"><i/> {english ? 'PENDING' : 'قيد الربط'}</span></div><strong>{english ? 'Not connected' : 'غير متاح بعد'}</strong><small>{t.disclaimer}</small></article>
         </section>
@@ -146,7 +146,7 @@ function App() {
           <div className="section-heading"><div><div className="section-kicker">02 / {english ? 'DATA QUALITY' : 'جودة البيانات'}</div><h2>{english ? 'Price transparency' : 'شفافية الأسعار'}</h2><p>{english ? 'Every number should be traceable to a dated market observation.' : 'كل رقم يجب أن يكون مرتبطاً برصد سوقي مؤرخ ومصدر قابل للمراجعة.'}</p></div></div>
           <div className="chart-card source-method"><div className="method-item"><span className="method-icon"><CalendarDays size={18}/></span><div><b>{english ? 'Observation date' : 'تاريخ الرصد'}</b><small>26-12-2026</small></div></div><div className="method-item"><span className="method-icon"><ShoppingBasket size={18}/></span><div><b>{english ? 'Market level' : 'مستوى السوق'}</b><small>{english ? 'Wholesale / central market' : 'جملة / سوق مركزي'}</small></div></div><div className="method-item"><span className="method-icon"><Activity size={18}/></span><div><b>{english ? 'Trend calculation' : 'احتساب التغير'}</b><small>{english ? 'Requires comparable daily records' : 'يتطلب سجلات يومية قابلة للمقارنة'}</small></div></div></div>
         </section>
-        <section className="insight-banner"><div className="insight-icon"><Activity size={24}/></div><div><span>{english ? 'THE PRICE JO PROMISE' : 'وعد PRICE JO'}</span><h3>{english ? 'Clear prices. Traceable sources. Better decisions.' : 'أسعار واضحة. مصادر قابلة للتحقق. قرارات أفضل.'}</h3><p>{english ? 'Wholesale and retail prices are kept separate, with dates and units shown.' : 'نفصل بين أسعار الجملة والتجزئة، ونوضح تاريخ الرصد ووحدة القياس.'}</p></div><div className="insight-mark">PJ<span>.</span></div></section>
+        <section className="insight-banner"><div className="insight-icon"><Activity size={24}/></div><div><span>{english ? 'THE PRICE JO PROMISE' : 'وعد PRICE JO'}</span><h3>{english ? 'Clear prices. Traceable sources. Better decisions.' : 'أسعار واضحة. مصادر قابلة للمراجعة. قرارات أفضل.'}</h3><p>{english ? 'Wholesale and retail prices are kept separate, with dates and units shown.' : 'نفصل بين أسعار الجملة والتجزئة، ونوضح تاريخ الرصد ووحدة القياس.'}</p></div><div className="insight-mark">PJ<span>.</span></div></section>
       </main>
       <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><Activity size={18}/></span><span>PRICE<span className="brand-accent">JO</span><small>JORDAN MARKET INTELLIGENCE</small></span></a><span>{english ? 'Built for a clearer food market in Jordan.' : 'منصة لشفافية أكبر في سوق الغذاء الأردني.'}</span><span>© 2026 PRICE JO</span></footer>
 
