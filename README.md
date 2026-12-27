@@ -1,20 +1,32 @@
-# MUHSIN CLOUD
+# PRICE JO
 
-منصة عربية لاكتشاف شروحات الذكاء الاصطناعي والبرومبتات والأدوات.
+Bilingual Jordan food-price platform (Arabic / English), built with React, TypeScript, Vite and Recharts.
 
-## التقنية
-- HTML, CSS, JavaScript بدون إطار عمل ثقيل.
-- تصميم متجاوب للهاتف والكمبيوتر.
-- ألوان الهوية: الأسود والرمادي والأخضر الليموني.
+## Current stage
 
-## التشغيل محلياً
-افتح `index.html` في المتصفح أو شغّل خادماً محلياً بسيطاً.
+This is the frontend foundation. Displayed prices and chart values are illustrative demo data, not live or official market prices. The app clearly labels sample data and must not present it as verified market information.
 
-## النشر
-يمكن نشر المشروع على Cloudflare Pages كـ Static site:
-- Framework preset: None
-- Build command: اتركه فارغاً
-- Build output directory: `/`
+## Run locally
 
-## ملاحظة
-هذه هي الواجهة الأولى. الفيديوهات والبرومبتات والأدوات المعروضة حالياً محتوى تجريبي. سيتم ربط لوحة الإدارة الآمنة وتخزين المحتوى في خطوة لاحقة قبل استقبال محتوى حقيقي.
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+``
+
+## Product scope
+
+- Jordan only; Arabic and English.
+- Wholesale and retail prices.
+- Product category and search filters.
+- Each future verified price record must include source, market/location, unit, observation date and verification timestamp.
+- Live price feeds, admin data entry, authentication and database integration are not connected yet.
+
+## Hosting
+
+Cloudflare Pages build command: `npm run build`; output directory: `dist`.
